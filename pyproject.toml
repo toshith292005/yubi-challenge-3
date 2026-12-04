@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yubi-challenge-3"
+version = "1.0.0"
+description = "Adversarial Market-Making Agent with Adaptive Avellaneda-Stoikov Quoting and Toxic-Flow Defense"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "numpy==2.5.5",
+    "numba==0.68.1",
+    "llvmlite==0.50.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.28",
+    "iniconfig==2.3.1",
+    "packaging==26.4",
+    "pluggy==1.7.0",
+    "Pygments==2.21.0",
+    "sortedcontainers==2.4.0",
+    "colorama==0.4.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra -q"
